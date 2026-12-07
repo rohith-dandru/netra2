@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="num1">First number:</label>
+    <input type="number" id="num1">
+
+    <label for="num2">Second number:</label>
+    <input type="number" id="num2">
+
+    <button onclick="calculate('+')">Addition</button>
+    <button onclick="calculate('-')">Subtraction</button>
+    <button onclick="calculate('*')">Multiplication</button>
+    <button onclick="calculate('/')">Division</button>
+    <script>
+        function calculate(operation) {
+            let x = Number(document.getElementById("num1").value);
+            let y = Number(document.getElementById("num2").value);
+            let result;
+
+            if (operation == '+') {
+                result = x + y;
+            } else if (operation == '-') {
+                result = x - y;
+            } else if (operation == '*') {
+                result = x * y;
+            } else if (operation == '/') {
+                if (y !== 0) {
+                    result = x / y;
+                } else {
+                    alert("Cannot divide by zero!");
+                    return;
+                }
+            } else {
+                alert("Invalid operation!");
+                return;
+            }
+
+            alert(`The result of ${operation} is: ${result}`);
+        }
+    </script>
+</body>
+</html>
